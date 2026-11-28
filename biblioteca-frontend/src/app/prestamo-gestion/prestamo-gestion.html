@@ -1,0 +1,49 @@
+<h2>Mis préstamos</h2>
+
+<form class="tarjeta fila" #f="ngForm" (ngSubmit)="consultar()">
+  <div class="campo">
+    <label for="usuario">Usuario</label>
+    <select id="usuario" name="usuario" [(ngModel)]="usuarioId" required>
+      <option [ngValue]="null" disabled>Seleccione un usuario</option>
+      @for (u of usuarios(); track u.id) {
+        <option [ngValue]="u.id">{{ u.nombre }}</option>
+      }
+    </select>
+  </div>
+  <button type="submit" [disabled]="f.invalid">Consultar</button>
+</form>
+
+@if (mensaje()) {
+  <p class="mensaje" [class.error]="esError()" [class.ok]="!esError()">{{ mensaje() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Libro</th><th>Préstamo</th><th>Vence</th>
+      <th>Devolución</th><th>Multa</th><th>Estado</th><th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (p of prestamos(); track p.id) {
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.libro.titulo }}</td>
+        <td>{{ p.fechaPrestamo }}</td>
+        <td>{{ p.fechaVencimiento }}</td>
+        <td>{{ p.fechaDevolucion ?? '-' }}</td>
+        <td>S/ {{ p.multa.toFixed(2) }}</td>
+        <td>
+          <span class="etiqueta" [class.verde]="p.estado === 'DEVUELTO'" [class.amarilla]="p.estado === 'ACTIVO'">{{ p.estado }}</span>
+        </td>
+        <td>
+          @if (p.estado === 'ACTIVO') {
+            <button type="button" (click)="devolver(p)">Devolver</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="8" class="vacio">Seleccione un usuario y presione Consultar</td></tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,60 @@
+<h2>Reservas</h2>
+
+<form class="tarjeta" #f="ngForm" (ngSubmit)="reservar()">
+  <div class="campo">
+    <label for="usuario">Usuario</label>
+    <select id="usuario" name="usuario" [(ngModel)]="usuarioId" (ngModelChange)="cargarReservas()" required>
+      <option [ngValue]="null" disabled>Seleccione un usuario</option>
+      @for (u of usuarios(); track u.id) {
+        <option [ngValue]="u.id">{{ u.nombre }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="libro">Libro a reservar</label>
+    <select id="libro" name="libro" [(ngModel)]="libroId" required>
+      <option [ngValue]="null" disabled>Seleccione un libro</option>
+      @for (l of libros(); track l.id) {
+        <option [ngValue]="l.id">{{ l.titulo }} (stock: {{ l.stock }})</option>
+      }
+    </select>
+  </div>
+
+  <button type="submit" [disabled]="f.invalid">Reservar</button>
+</form>
+
+@if (mensaje()) {
+  <p class="mensaje" [class.error]="esError()" [class.ok]="!esError()">{{ mensaje() }}</p>
+}
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Libro</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr>
+  </thead>
+  <tbody>
+    @for (r of reservas(); track r.id) {
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.libro.titulo }}</td>
+        <td>{{ r.fechaReserva.substring(0, 10) }}</td>
+        <td>
+          <span class="etiqueta"
+                [class.amarilla]="r.estado === 'EN_COLA'"
+                [class.verde]="r.estado === 'DISPONIBLE' || r.estado === 'CUMPLIDA'"
+                [class.roja]="r.estado === 'CANCELADA'">{{ r.estado }}</span>
+          @if (r.estado === 'DISPONIBLE') {
+            <small> Ya puede solicitar su préstamo</small>
+          }
+        </td>
+        <td>
+          @if (r.estado === 'EN_COLA' || r.estado === 'DISPONIBLE') {
+            <button type="button" (click)="cancelar(r)">Cancelar</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5" class="vacio">Seleccione un usuario para ver sus reservas</td></tr>
+    }
+  </tbody>
+</table>

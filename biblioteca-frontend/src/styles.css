@@ -1,0 +1,94 @@
+:root {
+  --azul: #1e3a8a;
+  --azul-claro: #2563eb;
+  --fondo: #f3f4f6;
+  --borde: #d1d5db;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: #1f2937;
+}
+
+/* Menu superior */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 32px;
+  background: var(--azul);
+  color: white;
+}
+.barra .marca { font-size: 20px; font-weight: bold; }
+.barra nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.barra a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+.barra a:hover { background: rgba(255, 255, 255, 0.15); }
+.barra a.activo { background: var(--azul-claro); }
+
+/* Contenido */
+.pagina { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+h2 { margin-top: 0; color: var(--azul); }
+
+.tarjeta {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  margin-bottom: 16px;
+}
+.tarjeta.fila { display: flex; gap: 16px; align-items: flex-end; }
+
+.campo { display: flex; flex-direction: column; margin-bottom: 14px; flex: 1; }
+.fila .campo { margin-bottom: 0; }
+label { font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+input, select {
+  padding: 9px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 14px;
+}
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #dc2626; }
+
+button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--azul-claro);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--azul); }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+/* Mensajes */
+.mensaje { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.mensaje.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.mensaje.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+th { background: var(--azul); color: white; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--borde); font-size: 14px; }
+td.vacio { text-align: center; color: #6b7280; padding: 20px; }
+
+/* Etiquetas de estado */
+.etiqueta { padding: 3px 10px; border-radius: 12px; font-size: 12px; background: #e5e7eb; }
+.etiqueta.verde { background: #dcfce7; color: #166534; }
+.etiqueta.roja { background: #fee2e2; color: #991b1b; }
+.etiqueta.amarilla { background: #fef9c3; color: #854d0e; }

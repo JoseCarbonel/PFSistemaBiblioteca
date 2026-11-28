@@ -1,0 +1,38 @@
+<h2>Catálogo de libros</h2>
+
+<form class="tarjeta fila" (ngSubmit)="consultar()">
+  <div class="campo">
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" [(ngModel)]="titulo" placeholder="Buscar por título">
+  </div>
+  <button type="submit">Consultar</button>
+</form>
+
+@if (error()) {
+  <p class="mensaje error">{{ error() }}</p>
+}
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Título</th><th>Autor</th><th>ISBN</th><th>Stock</th></tr>
+  </thead>
+  <tbody>
+    @for (l of libros(); track l.id) {
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.titulo }}</td>
+        <td>{{ l.autor }}</td>
+        <td>{{ l.isbn }}</td>
+        <td>
+          @if (l.stock > 0) {
+            <span class="etiqueta verde">{{ l.stock }} disponible(s)</span>
+          } @else {
+            <span class="etiqueta roja">Sin stock</span>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5" class="vacio">No se encontraron libros</td></tr>
+    }
+  </tbody>
+</table>
